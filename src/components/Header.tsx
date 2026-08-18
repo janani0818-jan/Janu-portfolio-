@@ -56,9 +56,9 @@ export const Header: React.FC<HeaderProps> = ({
       id="main-header"
       className="sticky top-0 z-40 w-full bg-[#050505]/85 backdrop-blur-md border-b border-[#1A1A1A]"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 flex items-center justify-between gap-4">
+      <div className="w-full max-w-[1800px] mx-auto px-4 sm:px-6 h-18 flex items-center gap-3 2xl:gap-4">
         {/* Identity & Geometric Monogram */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-3 shrink-0 min-w-0">
           <button
             id="brand-logo-btn"
             onClick={() => {
@@ -72,7 +72,7 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
             <div>
               <div className="font-mono text-sm font-bold tracking-tight uppercase text-white flex items-center gap-2">
-                <span>JANANI PRIYA RAVIKUMAR</span>
+                <span className="truncate">JANANI PRIYA RAVIKUMAR</span>
                 <span className="text-[10px] text-[#00FFC2] font-mono">[SYS_CORE]</span>
               </div>
               <div className="text-[10px] uppercase font-mono tracking-widest text-[#666]">
@@ -83,7 +83,7 @@ export const Header: React.FC<HeaderProps> = ({
         </div>
 
         {/* Center Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1">
+        <nav className="hidden min-[1700px]:flex items-center justify-center gap-0.5 flex-1 min-w-0 overflow-hidden">
           {navItems.map((item) => (
             <button
               key={item.id}
@@ -92,7 +92,7 @@ export const Header: React.FC<HeaderProps> = ({
                 playTechClick();
                 onSelectZone(item.id);
               }}
-              className={`px-3 py-1.5 rounded text-xs font-mono transition-all ${
+              className={`px-2 py-1.5 rounded text-[11px] font-mono whitespace-nowrap transition-all ${
                 activeZone === item.id
                   ? 'bg-[#00FFC2]/10 text-[#00FFC2] font-bold border border-[#00FFC2]'
                   : 'text-[#888] hover:text-[#E0E0E0] hover:bg-[#111] border border-transparent'
@@ -104,13 +104,13 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Right Controls HUD */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0 ml-auto">
           {/* Direct Email Link */}
           <a
             id="header-direct-email-btn"
             href={`mailto:${PERSONAL_INFO.email}?subject=${encodeURIComponent('Direct Engineering Inquiry | Janani Priya Ravikumar')}`}
             onClick={() => playTechClick(1100, 0.03)}
-            className="flex items-center gap-1.5 bg-[#050505] hover:bg-[#111] border border-[#1A1A1A] hover:border-[#00FFC2]/60 text-[#888] hover:text-[#00FFC2] px-2.5 py-1.5 rounded-none text-xs font-mono transition-all"
+            className="flex items-center gap-1.5 bg-[#050505] hover:bg-[#111] border border-[#1A1A1A] hover:border-[#00FFC2]/60 text-[#888] hover:text-[#00FFC2] px-2 py-1.5 rounded-none text-xs font-mono transition-all"
             title={`Direct Mail to ${PERSONAL_INFO.email}`}
           >
             <Mail className="w-3.5 h-3.5 text-[#00FFC2]" />
@@ -124,7 +124,7 @@ export const Header: React.FC<HeaderProps> = ({
               playTechClick(1000, 0.04);
               onOpenResume();
             }}
-            className="flex items-center gap-1.5 bg-[#00FFC2]/10 hover:bg-[#00FFC2]/20 border border-[#00FFC2]/50 hover:border-[#00FFC2] text-[#00FFC2] px-3 py-1.5 rounded-none text-xs font-mono font-bold transition-all cursor-pointer shadow-[0_0_10px_rgba(0,255,194,0.15)]"
+            className="flex items-center gap-1.5 bg-[#00FFC2]/10 hover:bg-[#00FFC2]/20 border border-[#00FFC2]/50 hover:border-[#00FFC2] text-[#00FFC2] px-2.5 py-1.5 rounded-none text-xs font-mono font-bold transition-all cursor-pointer shadow-[0_0_10px_rgba(0,255,194,0.15)]"
             title="View Full Verified Resume (PDF / ATS)"
           >
             <FileText className="w-3.5 h-3.5" />
@@ -138,7 +138,7 @@ export const Header: React.FC<HeaderProps> = ({
               playTechClick();
               onOpenCommandPalette();
             }}
-            className="flex items-center gap-2 bg-[#080808] border border-[#1A1A1A] hover:border-[#00FFC2]/50 text-[#888] hover:text-[#E0E0E0] px-3 py-1.5 rounded-none text-xs font-mono transition-all cursor-pointer"
+            className="flex items-center gap-2 bg-[#080808] border border-[#1A1A1A] hover:border-[#00FFC2]/50 text-[#888] hover:text-[#E0E0E0] px-2.5 py-1.5 rounded-none text-xs font-mono transition-all cursor-pointer"
             title="Open Command Palette (Ctrl+K / Cmd+K)"
           >
             <Search className="w-3.5 h-3.5 text-[#00FFC2]" />
@@ -155,7 +155,7 @@ export const Header: React.FC<HeaderProps> = ({
               playTechClick(850, 0.04);
               onToggleViewMode();
             }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-none text-xs font-mono font-medium border transition-all cursor-pointer ${
+            className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-none text-xs font-mono font-medium border transition-all cursor-pointer ${
               viewMode === 'recruiter'
                 ? 'bg-amber-500/10 border-amber-500/50 text-amber-300'
                 : 'bg-[#00FFC2]/10 border-[#00FFC2]/40 text-[#00FFC2]'
